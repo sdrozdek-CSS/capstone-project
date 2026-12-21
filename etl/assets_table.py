@@ -2,7 +2,7 @@
 """
 Assets table: loaders for QuickBooks and LGL exports.
 
-File-loading and database-writing live here. Pure cleaning functions
+The file loading and database writing operations are located here. Pure cleaning functions
 are imported from etl.clean and etl.normalize_city.
 """
 import sqlite3
@@ -21,7 +21,7 @@ DATA_DIR = Path("data/sample") # public version directory
 DB_PATH = "wild_rivers.db"
 
 
-# ---------- Schemas which the GUI also uses ----------
+# ---------- Schemas (which the GUI also uses) ----------
 
 # The standard schema the wild_river database expects.
 # Maps DB columns to see if they are required
