@@ -1,3 +1,5 @@
+# Creates the 'partnerships' table from spreadsheets with limited usabilty in Tableau
+# File name leaves ambiguity for what it does; consider renaming or removing
 import sqlite3
 from pathlib import Path
 
@@ -218,7 +220,7 @@ def load_churches():
         combined["city"] = clean_city_column(combined["city"])
         return upsert_rows(combined, conn, df)
 
-# Churches pt 2.xlsx — no headers, no sheet-name-as-data
+# Churches pt 2.xlsx — no headers, same layout as the other churches file otherwise
 def load_churches_pt2():
     path = "data/raw/Churches2.xlsx"
     with sqlite3.connect(DB_PATH) as conn:
