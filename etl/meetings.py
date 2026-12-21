@@ -1,6 +1,5 @@
 """
-Meetings table: loads info from the
-related file.
+Meetings table: loads info from the related file.
 
 Each dated meeting sheet becomes a set of rows with one per
 organization that attended. Edge cases for attendance are assumed
@@ -304,7 +303,7 @@ def upsert_meetings(df, conn):
 # ---------- Initiate ----------
 
 def initiate_meetings_table():
-    path = RAW_DIR / "CRC Contact List and meeting notes.xlsx"
+    path = RAW_DIR / "placeholder.xlsx"
     if not path.exists():
         print(f"Missing file: {path}")
         return
