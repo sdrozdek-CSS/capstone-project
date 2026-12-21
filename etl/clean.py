@@ -15,7 +15,7 @@ import pandas as pd
 # ---------- Column-name normalization ----------
 
 def clean_column_names(df):
-    """Lowercase column names, replace non-word chars with underscores."""
+    # Lowercase column names, replace non-word chars with underscores.
     df.columns = (
         df.columns
         .astype(str)
@@ -39,7 +39,7 @@ import datetime
 import decimal
 
 def strip_excel_artifacts(df):
-    """Remove Excel formula artifacts and control characters."""
+    # Remove Excel formula artifacts and control characters.
     def clean_cell(val):
         if pd.isna(val):
             return None
@@ -146,9 +146,9 @@ def drop_empty_columns(df, threshold=0.95):
 
 def clean_assets_dataframe(df):
     """
-    Apply standard cleaning to an already-loaded assets DataFrame.
+    Apply standard cleaning to an assets DataFrame that is already loaded.
 
-    This is a pure transform: takes a DataFrame, returns a cleaned
+    This only transforms it: takes a DataFrame, returns a cleaned
     DataFrame. No file or database I/O.
     """
     df = strip_excel_artifacts(df)
