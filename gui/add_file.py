@@ -11,7 +11,7 @@ from gui.table_schemas import TABLE_SCHEMAS
 
 def upsert_rows(conn, table, df):
     """
-    Generic upsert into `table`, keyed on the first column of df
+    Generic upsert into the selected table, keyed on the first column of df
     (or on 'name'/'entity' if present).
 
     Updates non-null incoming values; inserts new rows.
@@ -71,7 +71,7 @@ def upsert_rows(conn, table, df):
     conn.commit()
     return inserted, updated
 
-# GUI to add another Excel file to the wild rivers db
+# GUI to add another Excel file to the wild rivers DB
 # Selecting a file loads a preview into the main window
 
 def export_table_to_csv(table_name, db_path="wild_rivers.db"):
