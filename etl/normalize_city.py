@@ -1,12 +1,14 @@
 """
 City name normalization.
 
-Handles:
+What it does:
   - Abbreviation expansion (word-level only, never substring)
   - Punctuation and whitespace cleanup
   - Explicit typo fixes
   - Canonical mapping from data/reference/city_canonical.csv
   - Fuzzy matching for finding new variants (diagnostic only)
+
+Tableau is picky with city names per teammate; it was crucial to get them correct for data analysis
 """
 import re
 from difflib import SequenceMatcher
