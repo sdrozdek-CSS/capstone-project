@@ -265,7 +265,7 @@ def upsert_board_committees(df, conn):
 # ---------- Initiate ----------
 
 def initiate_board_members_table():
-    path = RAW_DIR / "Coalition for Home Repair Board & Staff Contact Info 2025.xlsx"
+    path = RAW_DIR / "placeholder.xlsx"
 
     if not path.exists():
         print(f"Missing file: {path}")
