@@ -6,7 +6,7 @@ The GUI uses this to build column-mapping dropdowns and the
 manual-add-row dialog.
 
 Modified 'assets' schema to more closely match current columns in the table (11/16/26)
-Added schema for the 'meetings' table.
+Added schema for the 'meetings' table, which was overlooked earlier.
 """
 
 TABLE_SCHEMAS = {
