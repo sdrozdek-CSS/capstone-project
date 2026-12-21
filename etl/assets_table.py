@@ -60,7 +60,7 @@ STANDARD_SCHEMA = {
     "related_relationship": ("Related Relationship", False, "relationships"),
 }
 
-# Excel column names that probably match what is in the database
+# Excel column names that likely match what is in the database
 AUTO_GUESS_HINTS = {
     "name":           ["sort name", "sort_name", "name", "vendor", "sort"],
     "company_name":   ["employer_organization", "company", "organization", "org"],
