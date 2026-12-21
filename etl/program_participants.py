@@ -1,15 +1,14 @@
 """
-Program participants table: loads event/program attendee data from
-Wild Rivers Habitat spreadsheets.
+Program participants table: loads event/program attendee data from related spreadsheets.
 
 Files handled:
-  - Winter Weatherization Kits FINAL.xlsx (canonical weatherization data)
-  - Girls Build Taskforce Nomination (Responses).xlsx
-  - Raffle Entries.xlsx
-  - Sign In Sheet Participants.xlsx
+  - placeholder.xlsx (canonical weatherization data)
+  - placeholder.xlsx
+  - placeholder.xlsx
+  - placeholder.xlsx
 
 Sensitive files (ask client before loading):
-  - Registration Log.xlsx (minors, medical info) -- NOT loaded here
+  - placeholder.xlsx -- NOT loaded here
 
 Usage:
   python etl/program_participants.py
@@ -76,7 +75,7 @@ def create_program_participants_table(conn):
             email TEXT,
 
             -- Program / event
-            program TEXT,                 -- winter_weatherization, girls_build, raffle, sign_in
+            program TEXT,                
             event_name TEXT,
             event_date TEXT,
             location TEXT,                -- pickup location / school
@@ -140,7 +139,7 @@ def normalize_yes_no(val):
 
 def load_winter_weatherization(path):
     """
-    Winter Weatherization Kits FINAL.xlsx
+    placeholder.xlsx
 
     Columns (from sample):
       Name?, Address?, Phone number?, Email address?,
@@ -181,7 +180,7 @@ def load_winter_weatherization(path):
 
 def load_girls_build(path):
     """
-    Girls Build Taskforce Nomination (Responses).xlsx
+    placeholder.xlsx
 
     Columns:
       Timestamp, Are you nominating a girl or a young adult woman?,
@@ -255,7 +254,7 @@ def load_raffle(path):
 
 def load_sign_in(path):
     """
-    Sign In Sheet Participants.xlsx
+    plaeholder.xlsx
 
     Columns: Name, Address, Phone Number, Email Address,
              newsletter consent, What event did they attend?,
@@ -354,7 +353,7 @@ def _parse_combined_address(val):
             None,
         )
 
-    # Couldn't parse confidently so keep the whole string as street for the last resort
+    # Couldn't parse confidently so keep the whole string as street as a last resort
     return (s, None, None, None)
 
 
@@ -439,10 +438,10 @@ def export_program_participants_table_to_csv(table_name, csv_path, db_path="wild
 # Create the table from the spreadsheets
 def initiate_program_participants_table():
     files = [
-        (RAW_DIR / "Winter Weatherization Kits FINAL.xlsx", load_winter_weatherization),
-        (RAW_DIR / "Girls Build Taskforce Nomination (Responses).xlsx", load_girls_build),
-        (RAW_DIR / "Raffle Entries.xlsx", load_raffle),
-        (RAW_DIR / "Sign In Sheet Participants.xlsx", load_sign_in),
+        (RAW_DIR / "placeholder.xlsx", load_winter_weatherization),
+        (RAW_DIR / "placeholder.xlsx", load_girls_build),
+        (RAW_DIR / "placeholder.xlsx", load_raffle),
+        (RAW_DIR / "placeholder.xlsx", load_sign_in),
     ]
 
     with sqlite3.connect(DB_PATH) as conn:
