@@ -1,9 +1,9 @@
 """
-Canonical city mapping: loads variant->canonical pairs from CSV
-and applies them to already-normalized city names.
+Canonical city mapping: loads variant -> canonical pairs from CSV
+and applies them to city names that are already normalized.
 
-Separated from normalize_city.py so the mapping can grow (via CSV
-edits) without touching normalization code.
+Separated from normalize_city.py so the mapping can grow through CSV edits
+without touching normalization code.
 """
 import pandas as pd
 from pathlib import Path
@@ -24,7 +24,7 @@ def load_canonical_mapping(path=DEFAULT_MAPPING_PATH):
 
 
 def get_canonical_map(path=DEFAULT_MAPPING_PATH):
-    # Lazy-load the canonical map once, cache it
+    # Load the canonical map once then cache it
     global _CANONICAL_MAP
     if _CANONICAL_MAP is None:
         _CANONICAL_MAP = load_canonical_mapping(path)
