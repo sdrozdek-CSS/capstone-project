@@ -1,0 +1,12 @@
+# Core data processing
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# Optional: legacy .xls support (older Excel format)
+# xlrd>=2.0.0
+
+# Optional: Tableau export helpers
+# (none — Tableau connects to CSV directly via database export)
+
+# Optional: PyInstaller for building the .exe
+# pyinstaller>=6.0.0
